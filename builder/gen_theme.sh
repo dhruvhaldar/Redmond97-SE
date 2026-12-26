@@ -220,6 +220,8 @@ disabled_fgcolor="$disabled_hex"
 }
 
 function compile_assets {
+local layer
+local -a layers
 cd images
 for i in $(ls -d */ | grep -o .*[A-Za-z0-9]); do
 cd $i
@@ -236,12 +238,18 @@ magick convert *check.png -fuzz 15% -fill "#$basefg" -opaque "#ff00fa" check.png
 magick convert *_aa.png -fuzz 15% -fill "#$bgcolor" -opaque "#ff00fa" aa.png
 magick convert *_text.png -fuzz 15% -fill "#$fgcolor" -opaque "#ff00fa" text.png
 magick convert *_text_disabled.png -fuzz 15% -fill "#$disabled_fgcolor" -opaque "#ff00fa" text_disabled.png
-magick convert -background none -page +0+0 background.png -page +0+0 highlight.png \
--page +0+0 shadow.png -page 0+0 border.png -page +0+0 base.png -page +0+0 check.png \
--page +0+0 aa.png -page +0+0 text.png -page +0+0 text_disabled.png -layers flatten $i.png
-#remove work files
-mv $i.png ../assets/
-rm shadow.png border.png highlight.png background.png base.png check.png aa.png
+# Some assets, including the arrows, only have one source layer.
+layers=()
+for layer in background highlight shadow border base check aa text text_disabled; do
+    if [[ -f "$layer.png" ]]; then
+        layers+=(-page +0+0 "$layer.png")
+    fi
+done
+if (( ${#layers[@]} )); then
+    magick -background none "${layers[@]}" -layers flatten "$i.png" || return 1
+    mv "$i.png" ../assets/ || return 1
+fi
+rm -f shadow.png border.png highlight.png background.png base.png check.png aa.png text.png text_disabled.png
 #return to directory
 cd ../
 done
@@ -519,7 +527,7 @@ cleanup  2>>/dev/null
 echo "Extracting base files..."
 tar -xzf base.tar.gz 2>>/dev/null
 echo "Compiling theme images..."
-compile_assets $2 2>>/dev/null
+compile_assets $2 2>>/dev/null || return 1
 build_theme_config
 
 # Define as Light/Dark Theme #
