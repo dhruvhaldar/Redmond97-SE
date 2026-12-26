@@ -635,6 +635,8 @@ mv -f ./hidpi-res/gtk-3.0/*.* ./gtk-3.0-hidpi/
 # GTK4
 cp -r ./gtk-4.0 ./gtk-4.0-hidpi/
 
+cat xfce-panel-menu.css >> "gtk-3.0-hidpi/gtk-xfce4.css" || return 1
+
 # Install massaged data to HiDPI theme folders.
 mv xfwm4-hidpi $THEMEDEST/"$theme_name"-HiDPI/xfwm4
 mv gtk-2.0-hidpi $THEMEDEST/"$theme_name"-HiDPI/gtk-2.0
@@ -675,6 +677,8 @@ cp ./etc/xfce4only-pushbuttons.css $THEMEDEST/"$theme_name"-HiDPI/gtk-4.0/gtk-pu
 esac
 
 fi
+
+cat xfce-panel-menu.css >> "gtk-3.0/gtk-xfce4.css" || return 1
 
 # Normal DPI theme.
 mv gtk-2.0 $THEMEDEST/"$theme_name"/

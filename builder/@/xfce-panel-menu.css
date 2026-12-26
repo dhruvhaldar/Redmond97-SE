@@ -1,0 +1,9 @@
+/* Xfce's pointer-positioned panel menus can acquire a scroll offset
+   when GTK moves the popup below the panel. Large arrow hit areas
+   then clip the last menu item and can trigger scrolling on hover. */
+#XfcePanelWindowWrapper window.popup > menu > arrow {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    -gtk-icon-source: none;
+}
