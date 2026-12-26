@@ -11,7 +11,7 @@ if [ "$(id -u)" -eq 0 ]; then printf "\nUser Install Selected But Invoked As Roo
 # Now build them
 for i in ./presets/*.conf
 do
-sh ./gen_theme.sh "$i"
+bash ./gen_theme.sh "$i" || exit 1
 done
 exit
 ;;
@@ -24,7 +24,7 @@ if [ "$(id -u)" -ne 0 ]; then printf "\nSystem Install Selected: Please run as r
 
 for i in ./presets/*.conf
 do
-sh ./gen_theme.sh "$i" --systeminstall
+bash ./gen_theme.sh "$i" --systeminstall || exit 1
 done
 exit
 ;;

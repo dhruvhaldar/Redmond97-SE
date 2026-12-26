@@ -159,6 +159,31 @@ GTK4 Specific
 Installing libadwaita-without-adwaita can make most Adwaita applications mostly match the themes.
 
 
+## Windows-era variants
+
+These presets keep the Redmond97 SE controls and use original palettes inspired
+by [Microsoft Plus! 98](https://news.microsoft.com/source/1998/06/25/microsoft-announces-immediate-availability-of-microsoft-plus-98/)
+and the [Windows XP Embedded and Zune styles](https://retrobar.dev/themes/).
+
+| Variant | Palette |
+| --- | --- |
+| [Plus 98 Architecture](builder/presets/theme_plus98_architecture.conf) | Limestone and blueprint navy |
+| [Plus 98 Falling Leaves](builder/presets/theme_plus98_falling-leaves.conf) | Parchment, autumn red, and olive |
+| [Plus 98 Jazz](builder/presets/theme_plus98_jazz.conf) | Oxblood and brass |
+| [Plus 98 Science Fiction](builder/presets/theme_plus98_science-fiction.conf) | Indigo and phosphor green |
+| [XP Embedded Blue](builder/presets/theme_xp_embedded-blue.conf) | Ice blue and saturated cobalt |
+| [XP Zune Charcoal](builder/presets/theme_xp_zune-charcoal.conf) | Graphite and burnt orange |
+
+![GTK3 previews of all six Windows-era variants](screenshots/Windows-Era-Variants.png)
+
+From the repository root, build one of the presets with Bash. Each generates
+a normal and a HiDPI theme and includes the GTK3 panel menu fix.
+
+```sh
+cd builder
+bash gen_theme.sh ./presets/theme_plus98_architecture.conf
+```
+
 ## Build your own theme
 
 Install Bash, ImageMagick 7, `bc`, `gawk`, `sed`, `grep`, `tee`, and `tar`.

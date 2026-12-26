@@ -731,7 +731,7 @@ esac
 function cleanup {
 #Clean incomplete or interupted builds, compile images
 rm -rf gtk-2.0 gtk-3.0 images xfwm4 xfwm4-hidpi hidpi-res etc
-rm rm base.rc gtk.css gtk-base.css gtkrc themerc version LICENSE
+rm -f base.rc gtk.css gtk-base.css gtkrc themerc version LICENSE
 }
 
 
@@ -821,5 +821,5 @@ fgcolor_rgb[3]=${rgb[3]%.*}
 #main functions
 hex2rgb "$bgcolor"
 calc_colors
-prompt
+prompt || exit 1
 cleanup  2>>/dev/null
