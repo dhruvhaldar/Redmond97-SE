@@ -259,3 +259,8 @@ Additional Screenshots
 ![Image Screenshot](https://github.com/SliverXReal/Redmond97-SE/blob/master/screenshots/4K-Teal.png)
 ![Image Screenshot](https://github.com/SliverXReal/Redmond97-SE/blob/master/screenshots/6-98lite_ouroboros.png)
 
+
+### Windows-era desktop extras
+
+Choose a [Start icon](start-icons/) for Whisker Menu or a
+[desktop wallpaper](wallpapers/windows-era/) for Windows 95, 98, Me, and XP.
