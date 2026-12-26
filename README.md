@@ -184,6 +184,14 @@ cd builder
 bash gen_theme.sh ./presets/theme_plus98_architecture.conf
 ```
 
+## Seasonal variant
+
+[Christmas](builder/presets/theme_christmas.conf) pairs evergreen title bars
+with cranberry selections and warm ivory controls. Build it from `builder/`
+with `bash gen_theme.sh ./presets/theme_christmas.conf`.
+
+![Christmas GTK3 theme preview](screenshots/Christmas.png)
+
 ## Build your own theme
 
 Install Bash, ImageMagick 7, `bc`, `gawk`, `sed`, `grep`, `tee`, and `tar`.
