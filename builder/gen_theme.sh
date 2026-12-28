@@ -369,17 +369,72 @@ mv restore_pressed.png ../../metacity-1/
 mv *.png ../../gtk-2.0/assets/
 cd ../../
 
-#set button icon glyph color
+#set button icon glyph color and remove side/bottom window borders
 cd xfwm4
 sed -i s/"o      c #000000 s buttons_color"/"o      c $buttons_color s buttons_color"/g *.xpm
+for f in left-active left-inactive right-active right-inactive bottom-active bottom-inactive bottom-left-active bottom-left-inactive bottom-right-active bottom-right-inactive; do
+  if [ -f "$f.xpm" ]; then
+    sym="${f//-/_}_xpm"
+    cat > "$f.xpm" <<EOF
+/* XPM */
+static char * ${sym}[] = {
+"1 1 1 1",
+" 	c None",
+" "};
+EOF
+  fi
+done
+# Remove beveled frame borders from titlebar edges and corners
+for state in active inactive; do
+  for f in top-left-$state top-right-$state title-1-$state title-2-$state title-3-$state title-4-$state title-5-$state; do
+    if [ -f "$f.xpm" ]; then
+      sym="${f//-/_}_xpm"
+      if [ "$state" = "active" ]; then
+        col="#214738 s active_color_1"
+      else
+        col="#60554B s inactive_color_1"
+      fi
+      cat > "$f.xpm" <<EOF
+/* XPM */
+static char * ${sym}[] = {
+"1 24 1 1",
+"$	c ${col}",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$",
+"\$"};
+EOF
+    fi
+  done
+done
 cd ../
 
-# Set button icon glyph color for HiDPI theme as well, if enabled.
+# Set button icon glyph color and remove borders for HiDPI theme as well, if enabled.
 if [ $(echo "$create_hidpi_theme" | grep -ci "1") -gt 0 ]; then
 
-#set button icon glyph color
+#set button icon glyph color and use compact (24px) borderless xfwm4 assets for HiDPI
 cd xfwm4-hidpi
-sed -i s/"o      c #000000 s buttons_color"/"o      c $buttons_color s buttons_color"/g *.xpm
+cp -f ../xfwm4/*.xpm ./
 cd ../
 else
 echo "No HiDPI by config setting."
@@ -431,6 +486,7 @@ sed -i 's/active_color_1=#6f99be/active_color_1='#$activetitle'/g' themerc
 sed -i 's/inactive_color_1=#7d7a73/inactive_color_1='#$inactivetitle'/g' themerc
 sed -i 's/active_border_color=#000000/active_border_color='#$border'/g' themerc
 sed -i 's/inactive_border_color=#000000/inactive_border_color='#$border'/g' themerc
+sed -i 's/borderless_maximize=0/borderless_maximize=1/g' themerc
 if [ $(echo "$high_contrast" | grep -ci "true") -gt 0 ]; then
   echo "active_border_color=#$border" >> themerc
   echo "inactive_border_color=#$border" >> themerc
